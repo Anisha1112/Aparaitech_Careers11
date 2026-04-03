@@ -26,7 +26,7 @@ const HomePage = () => {
     setMessages((prev) => [
       ...prev,
       { text: input, sender: "user" },
-      { text: "We will contact you soon 🚀", sender: "bot" },
+      { text: "Thank you! We will reach out soon 🚀", sender: "bot" },
     ]);
     setInput("");
   };
@@ -61,7 +61,7 @@ const HomePage = () => {
         <div className="absolute w-[500px] h-[500px] bg-purple-600 blur-[150px] opacity-30 rounded-full top-0"></div>
 
         <p className="mb-4 text-sm uppercase tracking-widest text-yellow-400">
-          🚀 AI Powered Software Company
+          🚀 Innovation & Career Growth
         </p>
 
         <motion.h1
@@ -71,23 +71,21 @@ const HomePage = () => {
           bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-500 
           text-transparent bg-clip-text"
         >
-          Transforming Ideas <br /> Into Digital Reality
+          Empowering Students <br /> to Build Real-World Tech
         </motion.h1>
 
         <p className="text-gray-300 max-w-2xl text-lg mb-8 leading-relaxed">
           At <span className="text-yellow-400 font-semibold">Aparaitech</span>, 
-          we build intelligent software solutions using 
-          <span className="text-white font-semibold"> AI, Web & Mobile Technologies</span> 
-          to help businesses grow faster and smarter.
+          we combine <span className="text-white font-semibold">AI, Web & Mobile technologies</span> 
+          to create solutions that help students and startups bring ideas to life efficiently and innovatively.
         </p>
 
         <div className="flex flex-wrap justify-center gap-4">
-
           <button
             onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
             className="bg-yellow-400 text-black px-8 py-3 rounded-full font-bold shadow-lg hover:scale-105"
           >
-            Start Project 🚀
+            Start Your Project 🚀
           </button>
 
           <button
@@ -96,36 +94,30 @@ const HomePage = () => {
           >
             Explore Services
           </button>
-
         </div>
 
         {/* STATS */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16">
-
           {[
-            { value: "500+", label: "Projects" },
-            { value: "200+", label: "Clients" },
-            { value: "100+", label: "Technologies" },
-            { value: "24/7", label: "Support" },
+            { value: "500+", label: "Projects Completed" },
+            { value: "300+", label: "Student Clients" },
+            { value: "100+", label: "Technologies Mastered" },
+            { value: "24/7", label: "Mentorship Support" },
           ].map((item, i) => (
-
             <div key={i}>
               <h3 className="text-2xl font-bold text-yellow-400">{item.value}</h3>
               <p className="text-gray-400 text-sm">{item.label}</p>
             </div>
-
           ))}
-
         </div>
-
       </section>
 
       {/* 💡 ABOUT */}
       <section id="about" className="py-24 px-6 text-center max-w-4xl mx-auto">
-        <h2 className="text-4xl font-bold mb-6">About Us</h2>
+        <h2 className="text-4xl font-bold mb-6">About Aparaitech</h2>
         <p className="text-gray-300 leading-8">
-          Aparaitech is a next-generation software company focused on delivering 
-          AI-powered, scalable, and innovative digital solutions.
+          Aparaitech is a forward-thinking tech company aimed at helping students and young innovators 
+          gain practical experience by building AI-powered, web, and mobile solutions for real-world challenges.
         </p>
       </section>
 
@@ -149,7 +141,7 @@ const HomePage = () => {
             >
               <h3 className="text-xl font-bold mb-3">{item}</h3>
               <p className="text-gray-300">
-                High-quality {item} solutions for modern businesses.
+                Practical {item} experience to help students and startups innovate and succeed.
               </p>
             </motion.div>
           ))}
@@ -162,9 +154,9 @@ const HomePage = () => {
 
         <div className="grid md:grid-cols-3 gap-8">
           {[
-            "AI Chatbot",
-            "E-Commerce Platform",
-            "Booking System",
+            "AI Chatbot Assistant",
+            "E-Learning Platform",
+            "Smart Booking System",
           ].map((project, i) => (
             <div
               key={i}
@@ -172,7 +164,7 @@ const HomePage = () => {
             >
               <h3 className="font-bold text-lg">{project}</h3>
               <p className="text-gray-300 mt-2">
-                Real-world scalable application
+                Student-focused, scalable applications built to solve real challenges.
               </p>
             </div>
           ))}
@@ -184,13 +176,13 @@ const HomePage = () => {
         <div className="w-full max-w-xl p-10 rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl">
 
           <h2 className="text-3xl font-bold text-center mb-6">
-            Let's Build Together 💡
+            Collaborate with Us 💡
           </h2>
 
           <div className="flex flex-col gap-4">
-            <input placeholder="Your Name" className="p-3 rounded bg-white/20"/>
-            <input placeholder="Your Email" className="p-3 rounded bg-white/20"/>
-            <textarea placeholder="Message" className="p-3 rounded bg-white/20"/>
+            <input placeholder="Your Name" className="p-3 rounded bg-white/20 text-white"/>
+            <input placeholder="Your Email" className="p-3 rounded bg-white/20 text-white"/>
+            <textarea placeholder="Message" className="p-3 rounded bg-white/20 text-white"/>
 
             <button className="bg-gradient-to-r from-yellow-400 to-orange-500 text-black py-3 rounded font-bold">
               Send Message 🚀
@@ -216,8 +208,8 @@ const HomePage = () => {
 
           {messages.map((m,i)=>(<div key={i}>{m.text}</div>))}
 
-          <input value={input} onChange={(e)=>setInput(e.target.value)} />
-          <button onClick={sendMessage}>Send</button>
+          <input value={input} onChange={(e)=>setInput(e.target.value)} className="w-full p-2 mt-2 border rounded"/>
+          <button onClick={sendMessage} className="mt-2 bg-blue-600 text-white px-3 py-1 rounded">Send</button>
         </div>
       )}
 

@@ -1,176 +1,79 @@
-import React, { useState, useEffect } from "react";
-import axios from "axios";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import FilterBar from "../components/FilterBar";
-import JobCard from "../components/JobCard";
-import PageHeader from "../components/PageHeader";
-import { Briefcase } from "lucide-react";
+import { Briefcase, Search, MapPin } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const OpenPositionsPage = () => {
-  const [jobs, setJobs] = useState([]); // ✅ all jobs from backend
-  const [filteredJobs, setFilteredJobs] = useState([]); // ✅ filtered jobs
-  const [filters, setFilters] = useState({
-    search: "",
-    location: "",
-    type: "",
-    experience: "",
-  });
+  const navigate = useNavigate();
+  const [search, setSearch] = useState("");
 
-  // Scroll to top on component mount
+  const jobs = [
+    { id: 1, title: "Frontend Developer", location: "Remote" },
+    { id: 2, title: "Backend Developer", location: "Pune" },
+    { id: 3, title: "AI Engineer", location: "Hybrid" },
+    { id: 4, title: "UI/UX Designer", location: "Remote" },
+  ];
+
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0 });
   }, []);
 
-  // ✅ Fetch jobs from backend
-  useEffect(() => {
-    const fetchJobs = async () => {
-      try {
-        const res = await axios.get("http://localhost:3000/api/jobs");
-        const jobsFromApi = res.data.jobs || res.data; // depends on your response
-
-        setJobs(jobsFromApi);
-        setFilteredJobs(jobsFromApi);
-      } catch (error) {
-        console.log("❌ Failed to fetch jobs:", error);
-      }
-    };
-
-    fetchJobs();
-  }, []);
-
-  const handleFilterChange = (newFilters) => {
-    setFilters(newFilters);
-  };
-
-  // ✅ Apply filters on backend jobs
-  useEffect(() => {
-    let result = jobs;
-
-    if (filters.search) {
-      const searchLower = filters.search.toLowerCase();
-      result = result.filter(
-        (job) =>
-          job.title?.toLowerCase().includes(searchLower) ||
-          job.description?.toLowerCase().includes(searchLower) ||
-          job.techStack?.some((tech) =>
-            tech.toLowerCase().includes(searchLower)
-          ) ||
-          job.department?.toLowerCase().includes(searchLower)
-      );
-    }
-
-    if (filters.location) {
-      if (filters.location === "Remote") {
-        result = result.filter((job) => job.isRemote);
-      } else if (filters.location === "Hybrid") {
-        result = result.filter((job) => job.location?.includes("Hybrid"));
-      } else if (filters.location === "On-site") {
-        result = result.filter((job) => job.location?.includes("On-site"));
-      } else {
-        result = result.filter((job) =>
-          job.location?.includes(filters.location)
-        );
-      }
-    }
-
-    if (filters.type) {
-      result = result.filter((job) => job.type === filters.type);
-    }
-
-    if (filters.experience) {
-      result = result.filter((job) => {
-        if (filters.experience === "entry") {
-          return job.experience?.includes("0-") || job.experience?.includes("1+");
-        }
-        if (filters.experience === "mid") {
-          return job.experience?.includes("2+") || job.experience?.includes("3+");
-        }
-        if (filters.experience === "senior") {
-          return job.experience?.includes("4+") || job.experience?.includes("5+");
-        }
-        return true;
-      });
-    }
-
-    setFilteredJobs(result);
-  }, [filters, jobs]);
-
-  const jobCount = filteredJobs.length;
+  const filteredJobs = jobs.filter((job) =>
+    job.title.toLowerCase().includes(search.toLowerCase())
+  );
 
   return (
-    <div className="min-h-screen">
-      <div className="section-padding py-8">
-        <PageHeader
-          title="Open Positions"
-          subtitle="Find your perfect role and join our team of innovators"
-        >
-          <div className="flex items-center space-x-2 text-gray-600 mt-4">
-            <Briefcase className="h-5 w-5" />
-            <span>
-              {jobCount} open position{jobCount !== 1 ? "s" : ""}
-            </span>
-          </div>
-        </PageHeader>
+    <div className="pt-28 min-h-screen bg-gradient-to-br from-black via-indigo-900 to-black text-white px-4">
 
-        <FilterBar onFilterChange={handleFilterChange} />
+      {/* HERO */}
+      <div className="text-center mb-12">
+        <h1 className="text-5xl font-extrabold bg-gradient-to-r from-blue-400 to-purple-500 text-transparent bg-clip-text">
+          Open Opportunities 🚀
+        </h1>
+        <p className="text-gray-400 mt-3">
+          Join Aparaitech and build real-world tech projects
+        </p>
+      </div>
 
-        {filteredJobs.length > 0 ? (
+      {/* SEARCH */}
+      <div className="max-w-xl mx-auto mb-12 relative">
+        <Search className="absolute left-4 top-3 text-gray-400" />
+        <input
+          placeholder="Search roles..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="w-full pl-12 p-3 rounded-xl bg-white/10 backdrop-blur-xl border border-white/20"
+        />
+      </div>
+
+      {/* JOB GRID */}
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        {filteredJobs.map((job, i) => (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            className="grid grid-cols-1 lg:grid-cols-2 gap-6"
+            key={job.id}
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.1 }}
+            whileHover={{ scale: 1.05 }}
+            className="p-6 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-xl hover:border-blue-400"
           >
-            {filteredJobs.map((job, index) => (
-              <motion.div
-                key={job._id} // ✅ IMPORTANT: MongoDB uses _id
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: index * 0.1 }}
-              >
-                <JobCard job={job} />
-              </motion.div>
-            ))}
-          </motion.div>
-        ) : (
-          <div className="text-center py-16">
-            <div className="bg-gradient-to-r from-blue-100 to-indigo-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Briefcase className="h-12 w-12 text-blue-600" />
-            </div>
-            <h3 className="text-2xl font-bold text-gray-900 mb-3">
-              No positions match your filters
-            </h3>
-            <p className="text-gray-600 mb-8">
-              Try adjusting your search criteria or check back later for new openings.
-            </p>
-            <button
-              onClick={() =>
-                handleFilterChange({
-                  search: "",
-                  location: "",
-                  type: "",
-                  experience: "",
-                })
-              }
-              className="btn-primary"
-            >
-              Clear All Filters
-            </button>
-          </div>
-        )}
+            <Briefcase className="mb-4 text-blue-400" />
 
-        <div className="mt-12 pt-8 border-t border-gray-200 text-center">
-          <p className="text-gray-600">
-            Don't see the perfect role?{" "}
-            <a
-              href="mailto:careers@aparaitech.com"
-              className="text-blue-600 hover:text-blue-800 font-medium"
+            <h3 className="text-xl font-bold">{job.title}</h3>
+
+            <div className="flex items-center gap-2 text-gray-400 mt-2">
+              <MapPin size={16} />
+              {job.location}
+            </div>
+
+            <button
+              onClick={() => navigate(`/apply?role=${job.title}`)}
+              className="mt-6 w-full py-3 rounded-xl bg-gradient-to-r from-blue-500 to-purple-500 hover:scale-105"
             >
-              Send us your resume
-            </a>{" "}
-            and we'll notify you when a matching position opens.
-          </p>
-        </div>
+              Apply Now 🚀
+            </button>
+          </motion.div>
+        ))}
       </div>
     </div>
   );
